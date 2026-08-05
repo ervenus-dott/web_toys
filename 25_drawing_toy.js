@@ -28,8 +28,8 @@ let transparency = 0.01;
 const moveAmountX = 2;
 let moveAmountY = (Math.random() * 8) - 4;
 const ballColors = '#FA7921,#FE9920,#B9A44C,#566E3D,#0C4767,#845ec2,#d65db1,#ff6f91,#ff9671,#ffc75f,#f9f871'.split(',')
-const getRandomColorIndex = () => Math.floor(ballColors.length * Math.random()) 
-let colorIndex = getRandomColorIndex();
+let colorIndex = 0;
+const cycleBallColor = () => colorIndex = (colorIndex + 1) % ballColors.length; 
 const loop = () => {
     requestAnimationFrame(loop);
     context.save();
@@ -39,19 +39,19 @@ const loop = () => {
         circlePosition[0] = 0;
         moveAmountY = (Math.random() * 8) - 4;
         console.log('new value for moveAmountY is this', moveAmountY);
-        colorIndex = getRandomColorIndex();
+        cycleBallColor();
     }
     if (circlePosition[0] < 0) {
         circlePosition[0] = size
-        colorIndex = getRandomColorIndex();
+        cycleBallColor();
     }
     if (circlePosition[1] > size) {
         circlePosition[1] = 0
-        colorIndex = getRandomColorIndex();
+        cycleBallColor();
     }
     if (circlePosition[1] < 0) {
         circlePosition[1] = size
-        colorIndex = getRandomColorIndex();
+        cycleBallColor();
     }
     circlePosition[0] += moveAmountX;
     circlePosition[1] += moveAmountY;
