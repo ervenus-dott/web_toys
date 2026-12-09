@@ -85,6 +85,7 @@ function enableCam(event) {
   // getUsermedia parameters.
   const constraints = {
     video: true
+    // video:{width:{exact: 160}, height:{exact: 120}}
   };
 
   // Activate the webcam stream.
