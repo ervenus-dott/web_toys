@@ -149,9 +149,10 @@ async function predictWebcam(time) {
       const landmarkAverages = getScaleAverage(landmarks)
       if (settings.showOutlines){
         drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {
-        color: "#00FF00",
-        lineWidth: 5
-      });
+          color: "#00FF00",
+          lineWidth: 5
+        });
+      }
       drawLandmarks(canvasCtx, landmarks, { color: "#FF0000", lineWidth: 2 });
       const {center, diff} = getCenterBetweenIndexAndThumb(landmarks, canvas);
       const radius = (glMatrix.vec3.length(diff))/2;
@@ -178,7 +179,6 @@ async function predictWebcam(time) {
       }
     }
   }
-}
   canvasCtx.restore();
 
   // Call this function again to keep predicting when the browser is ready.
